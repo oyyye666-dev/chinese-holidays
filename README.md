@@ -76,16 +76,43 @@ python3 generate_ical.py --name "我的中国节日日历"
 - Python 3.6+
 - `lunardate`（首次运行自动安装）
 
-## 📦 安装为牛马AI 技能
+## 🤖 在 AI 编程助手中使用
 
-本项目同时是一个 [牛马AI](https://niuma.limyai.com) 技能（skill）。安装后在牛马AI 中直接说「帮我在日历里显示中国节日」即可自动生成并导入。
+本项目同时是一个 AI 技能（skill），可以嵌入主流 AI 编程助手，让它自动帮你生成和导入日历。
 
-安装方式：
+### Claude Code
+
+```bash
+# 克隆到 Claude Code 技能目录
+git clone https://github.com/oyyye666-dev/chinese-holidays.git ~/.claude/skills/chinese-holidays
 ```
-侧栏 → 雇佣牛马 → 安装 → chinese-holidays.skill
+
+之后在 Claude Code 中说「帮我在日历里导入中国节假日」即可。
+
+### 牛马AI (Newmax)
+
+```bash
+# 方式一：技能市场安装
+# 侧栏 → 雇佣牛马 → 搜索 chinese-holidays → 安装
+
+# 方式二：手动安装
+git clone https://github.com/oyyye666-dev/chinese-holidays.git ~/.newmax/skills/chinese-holidays
 ```
 
-或手动放入 `~/.newmax/skills/chinese-holidays/` 目录。
+安装后在牛马AI 中说「帮我在日历里显示中国节日」即可自动触发。
+
+### 其他 AI 助手 (Cursor / Windsurf / Copilot 等)
+
+直接使用脚本即可，不依赖特定 AI 平台：
+
+```bash
+git clone https://github.com/oyyye666-dev/chinese-holidays.git
+cd chinese-holidays
+python3 scripts/generate_ical.py
+open 中国传统节日-法定假期.ics
+```
+
+任何 AI 助手都可以通过执行脚本或直接导入 `.ics` 文件来完成操作。
 
 ## 📄 许可
 
